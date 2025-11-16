@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sammellinse Simulation - Physik Projekt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sammellinse Simulation</h1>
+        <p class="subtitle">Interaktive Visualisierung einer konvergierenden Linse</p>
+
+        <div class="canvas-container">
+            <canvas id="lensCanvas" width="1200" height="600"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="objectPosition">
+                    <span class="label-text">Gegenstandsposition (g):</span>
+                    <span class="value-display" id="objectPositionValue">300 cm</span>
+                </label>
+                <input type="range" id="objectPosition" min="50" max="500" value="300" step="10">
+            </div>
+
+            <div class="control-group">
+                <label for="objectHeight">
+                    <span class="label-text">Gegenstandsgröße (G):</span>
+                    <span class="value-display" id="objectHeightValue">80 px</span>
+                </label>
+                <input type="range" id="objectHeight" min="20" max="150" value="80" step="5">
+            </div>
+
+            <div class="control-group">
+                <label for="focalLength">
+                    <span class="label-text">Brennweite (f):</span>
+                    <span class="value-display" id="focalLengthValue">150 cm</span>
+                </label>
+                <input type="range" id="focalLength" min="50" max="300" value="150" step="10">
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>Physikalische Informationen</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Gegenstandsweite (g):</strong>
+                    <span id="infoObjectDist">0 cm</span>
+                </div>
+                <div class="info-item">
+                    <strong>Bildweite (b):</strong>
+                    <span id="infoImageDist">0 cm</span>
+                </div>
+                <div class="info-item">
+                    <strong>Gegenstandsgröße (G):</strong>
+                    <span id="infoObjectSize">0 px</span>
+                </div>
+                <div class="info-item">
+                    <strong>Bildgröße (B):</strong>
+                    <span id="infoImageSize">0 px</span>
+                </div>
+                <div class="info-item">
+                    <strong>Abbildungsmaßstab (V):</strong>
+                    <span id="infoMagnification">0</span>
+                </div>
+                <div class="info-item">
+                    <strong>Bildart:</strong>
+                    <span id="infoImageType">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation">
+            <h3>Die drei charakteristischen Strahlen:</h3>
+            <ul>
+                <li><span class="ray-color parallel">■</span> <strong>Parallelstrahl:</strong> Verläuft parallel zur optischen Achse und wird durch den brennpunktseitigen Brennpunkt gebrochen</li>
+                <li><span class="ray-color focal">■</span> <strong>Brennpunktstrahl:</strong> Verläuft durch den gegenstandsseitigen Brennpunkt und wird parallel zur optischen Achse gebrochen</li>
+                <li><span class="ray-color principal">■</span> <strong>Mittelpunktstrahl:</strong> Verläuft durch den Linsenmittelpunkt und wird nicht abgelenkt</li>
+            </ul>
+            <p><strong>Linsengleichung:</strong> 1/f = 1/g + 1/b</p>
+            <p><strong>Abbildungsmaßstab:</strong> V = b/g = B/G</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
